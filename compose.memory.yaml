@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: life
+      POSTGRES_DB: life
+      POSTGRES_PASSWORD: ${LIFE_PG_PASSWORD:?set LIFE_PG_PASSWORD}
+    ports: ["127.0.0.1:15432:5432"]
+    volumes: ["life_sql:/var/lib/postgresql/data"]
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/${LIFE_NEO_PASSWORD:?set LIFE_NEO_PASSWORD}
+    ports: ["127.0.0.1:57687:7687"]
+    volumes: ["life_graph:/data"]
+volumes:
+  life_sql:
+  life_graph:

@@ -1,0 +1,9 @@
+PySide6-Essentials>=6.8,<7
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+numpy>=2.2,<3
+sounddevice>=0.5,<1
+httpx>=0.28,<1
+sherpa-onnx>=2.0,<3
+platformdirs>=4,<5
+tzdata>=2025
